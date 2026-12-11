@@ -1,0 +1,28 @@
+# Rust / Cargo build outputs
+/target/
+**/*.rs.bk
+*.pdb
+
+# Devtools portable runtime (binaries, data clusters, logs, local config)
+/runtime/
+runtime/
+**/runtime/bin/
+**/runtime/data/
+**/runtime/logs/
+**/devtools.toml
+
+# Temporary archives & downloads
+*.zip
+*.zip.part
+*.tar.gz
+*.tmp
+*.log
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini

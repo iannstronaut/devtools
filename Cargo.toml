@@ -1,0 +1,26 @@
+[package]
+name = "devtools"
+version = "0.1.0"
+edition = "2024"
+description = "Devtools — Native Rust local development server manager (XAMPP/Laragon style) starting with PostgreSQL"
+
+[dependencies]
+eframe = "0.31"
+egui = "0.31"
+egui-phosphor = { version = "0.9", features = ["regular", "fill"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+chrono = "0.4"
+anyhow = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "native-tls"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+rfd = "0.15"
+open = "5"
+uuid = { version = "1", features = ["v4"] }
+postgres = "0.19"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
