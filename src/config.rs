@@ -374,7 +374,17 @@ impl AppConfig {
             let exe_str = exe.to_string_lossy().to_lowercase();
             if !exe_str.contains("\\target\\debug\\") && !exe_str.contains("\\target\\release\\") {
                 if let Some(parent) = exe.parent() {
-                    return parent.join("runtime");
+                    let portable_runtime = parent.join("runtime");
+                    if can_write_dir(&portable_runtime) {
+                        return portable_runtime;
+                    }
+                    // Fallback to %LOCALAPPDATA%\Devtools\runtime if installed in read-only Program Files
+                    if let Ok(local_app_data) = std::env::var("LOCALAPPDATA") {
+                        return PathBuf::from(local_app_data)
+                            .join("Devtools")
+                            .join("runtime");
+                    }
+                    return portable_runtime;
                 }
             }
         }
@@ -506,6 +516,19 @@ impl AppConfig {
 
 pub fn normalize_path_string(path: &Path) -> String {
     path.to_string_lossy().replace('\\', "/")
+}
+
+fn can_write_dir(dir: &Path) -> bool {
+    if fs::create_dir_all(dir).is_err() {
+        return false;
+    }
+    let probe = dir.join(".devtools-write-check");
+    if fs::write(&probe, b"ok").is_ok() {
+        let _ = fs::remove_file(&probe);
+        true
+    } else {
+        false
+    }
 }
 
 #[cfg(test)]
