@@ -1,28 +1,85 @@
-# Rust / Cargo build outputs
+# ============================================================================
+# Rust / Cargo & Windows Native Build Outputs
+# ============================================================================
 /target/
+target/
 **/*.rs.bk
 *.pdb
+*.obj
+*.res
+*.exp
+*.lib
+*.profraw
+*.profdata
+flamegraph.svg
 
-# Devtools portable runtime (binaries, data clusters, logs, local config)
+# ============================================================================
+# Release Binaries & Windows Installer Outputs
+# ============================================================================
+/dist/
+dist/
+installer/Output/
+*.exe
+*.msi
+*.msix
+*.dll
+*.iss.bak
+
+# ============================================================================
+# Devtools Portable Runtime (Downloaded Binaries, Clusters, Logs, Config)
+# ============================================================================
 /runtime/
 runtime/
 **/runtime/bin/
 **/runtime/data/
 **/runtime/logs/
 **/devtools.toml
+**/.encryption_key
+**/.devtools-*
+**/postmaster.pid
 
-# Temporary archives & downloads
+# ============================================================================
+# Archives, Downloads & Temporary Files
+# ============================================================================
 *.zip
 *.zip.part
+*.tar
 *.tar.gz
+*.tgz
+*.7z
+*.rar
 *.tmp
+*.temp
+*.bak
+*.orig
 *.log
+*.log.*
 
-# IDE & OS files
+# ============================================================================
+# Local Environment, Secrets & Certificates
+# ============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# ============================================================================
+# IDEs, Editors & OS Artifacts
+# ============================================================================
 .vscode/
 .idea/
+.vs/
+*.suo
+*.user
 *.swp
 *.swo
+*~
 .DS_Store
 Thumbs.db
+ehthumbs.db
 desktop.ini
+$RECYCLE.BIN/

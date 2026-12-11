@@ -1,8 +1,8 @@
 [package]
 name = "devtools"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
-description = "Devtools — Native Rust local development server manager (XAMPP/Laragon style) starting with PostgreSQL"
+description = "Devtools — Native Rust local development server manager (PostgreSQL, Elasticsearch, Kibana)"
 
 [dependencies]
 eframe = "0.31"
@@ -19,6 +19,9 @@ open = "5"
 uuid = { version = "1", features = ["v4"] }
 postgres = "0.19"
 image = { version = "0.25", default-features = false, features = ["png"] }
+
+[build-dependencies]
+winresource = "0.1"
 
 [profile.release]
 opt-level = 3
